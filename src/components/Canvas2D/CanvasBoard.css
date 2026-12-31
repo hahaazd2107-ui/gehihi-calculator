@@ -1,0 +1,448 @@
+.canvas-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--canvas-bg);
+  border: 0.08rem solid var(--surface-border);
+  border-radius: clamp(0.65rem, 1.8vw, 1.1rem);
+  overflow: hidden;
+  box-shadow: 0 0.45rem 1.4rem rgba(0, 0, 0, 0.16);
+}
+
+.canvas-surface {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.canvas-surface.is-panning {
+  cursor: grabbing;
+}
+
+.canvas-surface.is-pen,
+.canvas-surface.is-crosshair {
+  cursor: crosshair;
+}
+
+/* Hover / Smart Snap Coordinate Tooltip */
+.canvas-hover-tooltip {
+  position: absolute;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.56rem;
+  background: var(--toolbar-bg);
+  backdrop-filter: blur(0.6rem);
+  -webkit-backdrop-filter: blur(0.6rem);
+  border: 0.08rem solid var(--accent);
+  border-radius: 999rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: var(--toolbar-shadow);
+}
+
+.tooltip-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Floating Side Cards (Function List f(x) & Oxy Quick Calc) */
+.canvas-floating-card {
+  position: absolute;
+  top: clamp(2.65rem, 8%, 3.1rem);
+  left: clamp(0.45rem, 1.8%, 0.85rem);
+  z-index: 11;
+  width: min(17.5rem, calc(100% - 1rem));
+  max-height: calc(100% - 7rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 0.55rem 0.65rem;
+  background: var(--toolbar-bg);
+  backdrop-filter: blur(0.9rem);
+  -webkit-backdrop-filter: blur(0.9rem);
+  border: 0.07rem solid var(--toolbar-border);
+  border-radius: 0.85rem;
+  box-shadow: var(--toolbar-shadow);
+  overflow: hidden;
+}
+
+.canvas-oxy-card.is-shifted {
+  top: auto;
+  bottom: 4.3rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.card-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.card-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999rem;
+  color: var(--text-secondary);
+}
+
+.card-close-btn:hover {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.fx-add-row {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.fx-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.34rem 0.52rem;
+  border-radius: 0.5rem;
+  border: 0.07rem solid var(--surface-border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  outline: none;
+}
+
+.fx-input:focus {
+  border-color: var(--accent);
+}
+
+.fx-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.fx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-y: auto;
+  max-height: 11rem;
+}
+
+.fx-empty {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+.fx-item {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.28rem 0.42rem;
+  border-radius: 0.48rem;
+  background: var(--surface);
+  border: 0.06rem solid var(--surface-border);
+}
+
+.fx-swatch {
+  width: 0.58rem;
+  height: 0.58rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.fx-expr {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fx-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 0.35rem;
+  color: var(--text-secondary);
+}
+
+.fx-icon-btn:hover {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+/* Oxy Quick Calculator Controls */
+.oxy-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.2rem;
+}
+
+.oxy-tab {
+  padding: 0.26rem 0.3rem;
+  border-radius: 0.45rem;
+  border: 0.06rem solid var(--surface-border);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.oxy-tab.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.oxy-select-row {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.oxy-select {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.26rem 0.35rem;
+  border-radius: 0.45rem;
+  border: 0.06rem solid var(--surface-border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.oxy-result-box {
+  padding: 0.38rem 0.5rem;
+  border-radius: 0.52rem;
+  background: var(--surface);
+  border: 0.06rem solid var(--surface-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.oxy-formula {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.oxy-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+/* Active Tool / Snap-to-Shape Hint Pill */
+.canvas-hint-pill {
+  position: absolute;
+  bottom: clamp(3.35rem, 11%, 4.1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 1.2rem);
+  z-index: 9;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999rem;
+  background: var(--toolbar-bg);
+  border: 0.06rem solid var(--toolbar-border);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: var(--toolbar-shadow);
+}
+
+/* StarNote-style Floating Pill Toolbar — bottom-center keeps y-axis unobstructed */
+.starnote-toolbar-wrap {
+  position: absolute;
+  bottom: clamp(0.5rem, 2%, 0.9rem);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 0.8rem);
+  z-index: 10;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.starnote-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.16rem;
+  padding: 0.26rem 0.34rem;
+  background: var(--toolbar-bg);
+  backdrop-filter: blur(0.85rem);
+  -webkit-backdrop-filter: blur(0.85rem);
+  border: 0.07rem solid var(--toolbar-border);
+  border-radius: 999rem;
+  box-shadow: var(--toolbar-shadow);
+  max-width: 100%;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(1.85rem, 3vw, 2.1rem);
+  height: clamp(1.85rem, 3vw, 2.1rem);
+  border-radius: 999rem;
+  color: var(--text-secondary);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  flex-shrink: 0;
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.toolbar-btn:not(:disabled):hover {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.toolbar-btn:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.toolbar-btn.is-active,
+.toolbar-btn.is-toggled {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.toolbar-sep {
+  width: 0.06rem;
+  height: 1.1rem;
+  background: var(--surface-border);
+  margin: 0 0.08rem;
+  flex-shrink: 0;
+}
+
+/* Overflow Popover (...) & Geometry Picker */
+.starnote-overflow-menu {
+  min-width: 13rem;
+  max-width: min(19rem, 90vw);
+  max-height: 55dvh;
+  overflow-y: auto;
+  background: var(--toolbar-bg);
+  backdrop-filter: blur(0.9rem);
+  -webkit-backdrop-filter: blur(0.9rem);
+  border: 0.07rem solid var(--toolbar-border);
+  border-radius: 0.85rem;
+  padding: 0.36rem;
+  box-shadow: var(--toolbar-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.starnote-geo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.18rem;
+  min-width: min(16.5rem, 88vw);
+}
+
+.overflow-quick-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
+  border-bottom: 0.06rem solid var(--surface-border);
+}
+
+.overflow-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.42rem 0.58rem;
+  border-radius: 0.52rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.overflow-item:hover {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.overflow-item.is-on {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.overflow-item--danger {
+  color: #ef4444;
+  border-top: 0.06rem solid var(--surface-border);
+  margin-top: 0.14rem;
+  padding-top: 0.48rem;
+  border-radius: 0.42rem;
+}
+
+/* Top-right status badge confirming 1:1 Ox:Oy ratio */
+.canvas-info-badge {
+  position: absolute;
+  top: clamp(0.45rem, 1.8%, 0.85rem);
+  right: clamp(0.5rem, 2%, 0.9rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.62rem;
+  background: var(--canvas-badge-bg);
+  backdrop-filter: blur(0.4rem);
+  -webkit-backdrop-filter: blur(0.4rem);
+  border: 0.06rem solid var(--surface-border);
+  border-radius: 999rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+  font-weight: 600;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.badge-dot {
+  opacity: 0.5;
+}

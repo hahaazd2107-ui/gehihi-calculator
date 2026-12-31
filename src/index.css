@@ -1,0 +1,143 @@
+:root {
+  color-scheme: dark;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Safe-area / floating window edge clearance */
+  --edge-top: max(env(safe-area-inset-top, 0rem), 0.5rem);
+  --edge-right: max(env(safe-area-inset-right, 0rem), 0.5rem);
+  --edge-bottom: max(env(safe-area-inset-bottom, 0rem), 0.5rem);
+  --edge-left: max(env(safe-area-inset-left, 0rem), 0.5rem);
+
+  /* Shell surfaces — Dark mode */
+  --app-bg: #111419;
+  --app-bg-accent: radial-gradient(circle at 20% 0%, #1c222d 0%, #111419 55%);
+  --surface: #1b2028;
+  --surface-elevated: rgba(30, 35, 44, 0.86);
+  --surface-border: rgba(255, 255, 255, 0.1);
+  --text-primary: #eef2f6;
+  --text-secondary: #9aa6b5;
+  --accent: #3d8ef7;
+  --accent-soft: rgba(61, 142, 247, 0.16);
+  --divider-bg: rgba(255, 255, 255, 0.08);
+  --divider-hover: #3d8ef7;
+
+  /* Casio fx-580VN X Authentic Chassis */
+  --calc-chassis: linear-gradient(165deg, #272b32 0%, #1a1d22 48%, #15171c 100%);
+  --calc-chassis-rim: #596373;
+  --calc-chassis-inner-shadow: inset 0 0.08rem 0 rgba(255, 255, 255, 0.18), inset 0 -0.15rem 0.45rem rgba(0, 0, 0, 0.6);
+  --calc-brand: #eef2f7;
+  --calc-brand-sub: #9ea8b8;
+
+  /* LCD — Dark mode */
+  --lcd-bg: linear-gradient(180deg, #1a241f 0%, #1f2d25 100%);
+  --lcd-bezel: #0d0f12;
+  --lcd-border: #3a4452;
+  --lcd-ink: #d7e8d6;
+  --lcd-ink-dim: rgba(215, 232, 214, 0.42);
+  --lcd-status-active-bg: #d7e8d6;
+  --lcd-status-active-ink: #17211b;
+  --lcd-shadow: inset 0 0.15rem 0.5rem rgba(0, 0, 0, 0.55);
+
+  /* Key legend colors (exact fx-580VN X semantics) */
+  --legend-shift: #f0be4a;
+  --legend-alpha: #ec5d83;
+  --legend-base: #58aaf7;
+  --legend-cmplx: #a38bff;
+
+  /* Key surfaces */
+  --key-metallic: radial-gradient(circle at 35% 28%, #e9edf3 0%, #bcc4cf 48%, #8b94a2 100%);
+  --key-metallic-ink: #1d2128;
+  --key-dark: linear-gradient(180deg, #3c424d 0%, #242931 100%);
+  --key-dark-ink: #f4f6f9;
+  --key-white: linear-gradient(180deg, #f8f9fb 0%, #dce1e8 100%);
+  --key-white-ink: #1a1e24;
+  --key-blue: linear-gradient(180deg, #3e87d6 0%, #2260a8 100%);
+  --key-blue-ink: #ffffff;
+
+  /* Canvas 2D — Dark mode */
+  --canvas-bg: #151920;
+  --canvas-grid-minor: rgba(255, 255, 255, 0.045);
+  --canvas-grid-major: rgba(255, 255, 255, 0.11);
+  --canvas-axis: rgba(232, 239, 248, 0.68);
+  --canvas-label: rgba(210, 220, 232, 0.72);
+  --canvas-badge-bg: rgba(21, 25, 32, 0.8);
+  --toolbar-bg: rgba(28, 33, 42, 0.88);
+  --toolbar-border: rgba(255, 255, 255, 0.14);
+  --toolbar-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.42);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Shell surfaces — Light mode */
+  --app-bg: #e8edf4;
+  --app-bg-accent: radial-gradient(circle at 18% 0%, #f5f8fc 0%, #e4eaf3 60%);
+  --surface: #ffffff;
+  --surface-elevated: rgba(255, 255, 255, 0.9);
+  --surface-border: rgba(20, 32, 48, 0.12);
+  --text-primary: #161d26;
+  --text-secondary: #536073;
+  --accent: #2266c7;
+  --accent-soft: rgba(34, 102, 199, 0.12);
+  --divider-bg: rgba(20, 32, 48, 0.12);
+  --divider-hover: #2266c7;
+
+  /* LCD — Authentic Casio ClassWiz greenish-gray in Light Mode */
+  --lcd-bg: linear-gradient(180deg, #cdd6c5 0%, #c1ccb9 100%);
+  --lcd-bezel: #15181d;
+  --lcd-border: #687382;
+  --lcd-ink: #1a231c;
+  --lcd-ink-dim: rgba(26, 35, 28, 0.28);
+  --lcd-status-active-bg: #1a231c;
+  --lcd-status-active-ink: #cbd5c3;
+  --lcd-shadow: inset 0 0.15rem 0.45rem rgba(24, 34, 24, 0.24);
+
+  /* Canvas 2D — Light mode (StarNote paper vibe) */
+  --canvas-bg: #fbfcfe;
+  --canvas-grid-minor: rgba(30, 50, 80, 0.055);
+  --canvas-grid-major: rgba(30, 50, 80, 0.12);
+  --canvas-axis: rgba(28, 39, 54, 0.78);
+  --canvas-label: rgba(45, 58, 76, 0.76);
+  --canvas-badge-bg: rgba(251, 252, 254, 0.85);
+  --toolbar-bg: rgba(255, 255, 255, 0.9);
+  --toolbar-border: rgba(22, 34, 52, 0.13);
+  --toolbar-shadow: 0 0.5rem 1.4rem rgba(24, 38, 60, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  background: var(--app-bg);
+  color: var(--text-primary);
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 0.125rem solid var(--accent);
+  outline-offset: 0.1rem;
+}

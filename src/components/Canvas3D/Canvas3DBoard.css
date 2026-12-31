@@ -1,0 +1,206 @@
+.canvas3d-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--canvas-bg);
+  border: 0.08rem solid var(--surface-border);
+  border-radius: clamp(0.65rem, 1.8vw, 1.1rem);
+  overflow: hidden;
+  box-shadow: 0 0.45rem 1.4rem rgba(0, 0, 0, 0.16);
+}
+
+.canvas3d-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas3d-webgl {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.canvas3d-webgl:active {
+  cursor: grabbing;
+}
+
+.canvas3d-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Projected 60fps crisp text labels */
+.canvas3d-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.label3d {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 0.06rem 0.2rem var(--canvas-bg), 0 0 0.12rem var(--canvas-bg);
+}
+
+.label3d--axis {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.label3d--vertex {
+  font-size: 0.78rem;
+  padding: 0.08rem 0.24rem;
+  border-radius: 0.25rem;
+  background: var(--canvas-badge-bg);
+}
+
+.label3d--intersection {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.14rem 0.36rem;
+  border-radius: 999rem;
+  background: var(--toolbar-bg);
+  border: 0.06rem solid currentColor;
+}
+
+/* Floating Drawer Cards for 3D Points/Oxyz */
+.canvas3d-card {
+  position: absolute;
+  top: clamp(2.65rem, 8%, 3.1rem);
+  left: clamp(0.45rem, 1.8%, 0.85rem);
+  z-index: 11;
+  width: min(18rem, calc(100% - 1rem));
+  max-height: calc(100% - 7rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.55rem 0.65rem;
+  background: var(--toolbar-bg);
+  backdrop-filter: blur(0.9rem);
+  -webkit-backdrop-filter: blur(0.9rem);
+  border: 0.07rem solid var(--toolbar-border);
+  border-radius: 0.85rem;
+  box-shadow: var(--toolbar-shadow);
+  overflow-y: auto;
+}
+
+.canvas3d-card.is-shifted {
+  top: auto;
+  bottom: 4.3rem;
+}
+
+.c3d-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.26rem;
+}
+
+.c3d-form-row {
+  display: flex;
+  align-items: center;
+  gap: 0.24rem;
+}
+
+.c3d-in {
+  flex: 1 1 0;
+  min-width: 1.8rem;
+  padding: 0.28rem 0.34rem;
+  border-radius: 0.45rem;
+  border: 0.06rem solid var(--surface-border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: center;
+  outline: none;
+}
+
+.c3d-in--sm {
+  flex: 0 0 2.2rem;
+  font-weight: 800;
+}
+
+.c3d-in:focus {
+  border-color: var(--accent);
+}
+
+.c3d-mini-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.c3d-sep {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.c3d-pill-btn {
+  padding: 0.28rem 0.56rem;
+  border-radius: 0.45rem;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.c3d-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  max-height: 7.5rem;
+  overflow-y: auto;
+}
+
+.c3d-intersections {
+  margin-top: 0.1rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.55rem;
+  background: var(--surface);
+  border: 0.06rem solid var(--surface-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.c3d-inter-title {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.c3d-inter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
